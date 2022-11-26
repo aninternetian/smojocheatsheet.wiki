@@ -1,0 +1,1 @@
+This is the cheat sheet for the [Smojo programming language](https://smojo.ai/academy.html).
