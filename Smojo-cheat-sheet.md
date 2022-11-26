@@ -213,3 +213,32 @@ SEQ?                   \ tests if the item on the top of the stack is a sequence
 TAKE ( seq n -- seq ) \ takes only the first N elements from a sequence
 TAKE-WHILE            \ uses an XT to determine if it should accept further elements from the input list
 ```
+
+### Lazy Nature of Infinite Sequences
+Some points:
+- all infinite sequences are lazy
+- it does not place every elements immediately onto the stack or anywhere in the program
+- Instead, an object describing the infinite sequence is placed onto the stack
+
+```
+\ constructs a sequence one element at a time
+.LIST
+HEAD
+```
+
+## Hashes
+A collection of unique keys and their corresponding values in pairs
+
+```
+# ( -- # )               \ creates an empty hash on the stack
+#! ( k v # -- )          \ writes a key-value pair into an existing hash
+\ requires three arguments: key (k), value (v) and the target hash (#)
+#@ ( k # -- v )          \ returns a matching value given its key
+NULL ( -- null )         \ the result of a special object if the key is not on the hash
+NULL? ( * -- f )         \ test if it returns null
+#CONTAINS? ( k # -- f )  \ test for the presence of a key-value pair on a hash, returns TRUE or FALSE
+
+#DROP ( k # -- )         \ removes a key-value pair from the hash, requires two arguments: key and the target hash table
+```
+
+![Hashes](https://imgur.com/KC1UtvC.jpg)
