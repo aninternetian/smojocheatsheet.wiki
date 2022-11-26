@@ -337,3 +337,11 @@ DECOMPILE  \ decompile any XT
 {{
 }}
 ```
+
+# Resources
+
+[Conversation Design by Google Assistant](https://developers.google.com/assistant/conversation-design/welcome)
+
+[Guidelines for Responsible Conversational AI by Microsoft AI](https://aidemos.microsoft.com/responsible-conversational-ai)
+
+[Colour combination for chatbot UI/UX](https://color.adobe.com/create/color-contrast-analyzer)
