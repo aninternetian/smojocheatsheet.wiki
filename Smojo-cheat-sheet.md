@@ -242,3 +242,41 @@ NULL? ( * -- f )         \ test if it returns null
 ```
 
 ![Hashes](https://imgur.com/KC1UtvC.jpg)
+
+# Immediate
+
+## Local Words
+
+Let local variables create local words
+- Bind the XT to a local variable as usual using { and }, then use EXECUTE to run it as needed
+- Use the word ~ to convert the XT to a local word instead so that it is run when called. This is the preferred method
+
+## Higher Order Functions
+Higher-order functions refer specifically to words that enable implicit loops
+
+```
+\ consider the following three words:
+
+NATURAL-SUM   \ computes the sum of natural numbers (i.e. 1 + 2 + 3 + ...)
+CUBE-SUM      \ computes the sum of the cubes of natural numbers (i.e. 13 + 23 + 33 + ... )
+HARMONIC-SUM  \ computes the sum of the reciprocals of natural numbers (i.e. 1 ⁄ 1 + 1 ⁄ 2 + 1 ⁄ 3 + ... )
+```
+
+These three words share a couple of common patterns:
+- They sum the terms in a sequence
+- The last two words form this sequence by transforming the natural numbers (1,2,3,...) through the consistent application of a word (i.e., [: dup dup * * ;] for CUBE-SUM and [: 1 swap /. ;] for HARMONIC-SUM)
+
+Seen this way, we would then prefer to have:
+- A word which expresses the concept of summation of a sequence (instead of having to repeat summation loops three times).
+- A word that expresses the concept of transforming a sequence into a new one (again, instead of having to repeat the transformation in a loop.)
+
+Words which accomplish these looping tasks are known in Smojo as "higher order functions" (HOF)
+
+### Composability
+When writing your Smojo programs, always choose designs that preserve or enhance composibility of words.
+
+This design helps us:
+- During testing, by giving us a "toolbox" of words to experiment with through composition
+- Design "one-off" combination words that might not be used again
+- Build new functionality using words across multiple levels, optimize for speed by selecting more efficient combinations
+
