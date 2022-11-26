@@ -101,13 +101,13 @@ THEN  \ used at the end of an if statement
 ELSE  \ execute if something fails the if statements
 ```
 
-IF THEN pairs
-IF reads the top of the stack
-If the item is true, then the stuff between IF and THEN is executed
-If the item is false, then execution continues after THEN
+IF THEN pairs  
+IF reads the top of the stack  
+If the item is true, then the stuff between IF and THEN is executed  
+If the item is false, then execution continues after THEN  
 
-Else included
-IF reads the top of the stack
-If the item is true, then the stuff between IF and ELSE is executed
-If the item is false, then the stuff between ELSE and THEN is executed
+Else included  
+IF reads the top of the stack  
+If the item is true, then the stuff between IF and ELSE is executed  
+If the item is false, then the stuff between ELSE and THEN is executed  
 Then execution continues after THEN
