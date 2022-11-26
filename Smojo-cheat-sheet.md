@@ -280,3 +280,56 @@ This design helps us:
 - Design "one-off" combination words that might not be used again
 - Build new functionality using words across multiple levels, optimize for speed by selecting more efficient combinations
 
+### Laziness
+- Higher order functions are very useful as they are able to transform, consolidate or combine sequences
+- Lazy functions only perform their task when an answer is needed
+
+All are Lazy except REDUCE
+
+![Laziness](https://imgur.com/vgxU0QK.jpg)
+
+REDUCE will try to iterate over the entire sequence, so you must ensure it is finite before attempting a reduction
+
+## Decompilation
+
+```
+\  inspect the internals of a word
+
+SEE        \ decompiles a named word
+DECOMPILE  \ decompiles a given XT to screen
+```
+
+![Decompilation](https://imgur.com/F7qodUB.jpg)
+
+## The Data Section
+- Every word also has an optional data section
+- List of slots, in which you can stuff various items: integers, reals, text, XTs, etc
+
+```
+,  \  list of slots is created after ,
+```
+
+## Fetch and Store
+![Fetch and Store](https://imgur.com/J1f1Jhk.jpg)
+
+# Misc
+
+## Other key words
+
+```
+EXIT       \ exit word
+BP         \ breakpoint for debugging
+DECOMPILE  \ decompile any XT
+```
+
+## Other words
+
+```
+[char]     \ used to create a character
+
+** \ takes two XTs and returns a new XT, resulting in a composition function
+~ \  better way to write **
+
+{{
+}}
+```
