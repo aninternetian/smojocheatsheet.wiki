@@ -22,8 +22,8 @@ Literals - push themselves onto the stack. Eg,
 ```
 
 ## Numbers
-Two types of numbers, integers and reals
-Integers - whole numbers, negative numbers
+Two types of numbers, integers and reals  
+Integers - whole numbers, negative numbers  
 Reals -  both whole and fractional numbers
 
 ![Numbers](https://imgur.com/bF9Up8s.jpg)
@@ -35,9 +35,9 @@ Reals -  both whole and fractional numbers
 ![Logical operators](https://imgur.com/dvgPMtF.jpg)
 
 ## Making new words
-Each word has a name and an action
-eg: cr
-cr = name
+Each word has a name and an action  
+eg: cr  
+cr = name  
 New line = action
 
 ### The way of the Smojo
@@ -55,7 +55,7 @@ New line = action
 *But this takes patience even for the experienced.*
 
 ## Working with different modes
-Interpretation: 
+Interpretation:  
 Words are executed from left to right
 
 Compilation:
@@ -91,6 +91,10 @@ Often used for temporary storage of items
 
 ![The Return Stack](https://imgur.com/xoItNAH.jpg)
 
+What happens in the main stack and return stack for >R, R>, R@ and RDROP.
+
+![What happens behind](https://imgur.com/8XMh0BY.jpg)
+
 ## Conditionals
 
 ```
@@ -101,16 +105,16 @@ THEN  \ used at the end of an if statement
 ELSE  \ execute if something fails the if statements
 ```
 
-IF THEN pairs  
-IF reads the top of the stack  
-If the item is true, then the stuff between IF and THEN is executed  
-If the item is false, then execution continues after THEN  
+IF THEN pairs
+1. IF reads the top of the stack
+1. If the item is true, then the stuff between IF and THEN is executed
+1. If the item is false, then execution continues after THEN
 
-Else included  
-IF reads the top of the stack  
-If the item is true, then the stuff between IF and ELSE is executed  
-If the item is false, then the stuff between ELSE and THEN is executed  
-Then execution continues after THEN
+Else included
+1. IF reads the top of the stack
+1. If the item is true, then the stuff between IF and ELSE is executed
+1. If the item is false, then the stuff between ELSE and THEN is executed
+1. Then execution continues after THEN
 
 ### Multilevel Conditionals
 (looks similar to switches)
@@ -134,9 +138,9 @@ An array - a finite ordered list of elements
 
 ## XTs
 An XT contains the following information:  
-- The Word's code section that performs the action
-- The Word's data section
-- An indicator if the Word is immediate.
+1. The Word's code section that performs the action
+1. The Word's data section
+1. An indicator if the Word is immediate.
 
 ```
 \ ticks suppresses the execution of a word rather putting that word's action
