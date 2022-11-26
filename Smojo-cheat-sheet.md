@@ -111,3 +111,105 @@ IF reads the top of the stack
 If the item is true, then the stuff between IF and ELSE is executed  
 If the item is false, then the stuff between ELSE and THEN is executed  
 Then execution continues after THEN
+
+### Multilevel Conditionals
+(looks similar to switches)
+
+```
+->          \ if
+|           \ then
+otherwise   \ true ->
+```
+
+## Text and strings
+![Text and strings](https://imgur.com/wWhD1Zy.jpg)
+
+## Time
+![Time](https://imgur.com/f99yXBH.jpg)
+
+## Tuples
+An array - a finite ordered list of elements
+
+![Tuples](https://imgur.com/UZSSD7c.jpg)
+
+## XTs
+An XT contains the following information:  
+- The Word's code section that performs the action
+- The Word's data section
+- An indicator if the Word is immediate.
+
+```
+\ ticks suppresses the execution of a word rather putting that word's action
+
+'      \ interpretation or compilation mode
+[‘]    \ immediate word, compilation mode only
+
+execute \ to run the XT
+```
+
+## Locals
+Best practices
+- Words should not use more than 2 or 3 items on the stack
+- Use [stack words](https://github.com/aninternetian/smojocheatsheet/wiki/Smojo-cheat-sheet#stack-words)
+
+```
+\ Assigning names to items on the stack
+
+{ \ items popped off the stack
+} \ closing, assignments stop
+```
+
+A few things to note:
+
+- The items are popped off the stack by { , assigning them to your locals until the closing } is encountered
+- Locals are only valid in the immediate environment of the Word in which they are made. That's why they are called "locals", because they are local to the word in which they are defined
+- You may create locals anywhere within your Word's definition
+
+### A warning
+Best practices
+- If your word uses more than 3 items on the stack, that is sometimes a sign that your program is badly designed. Try to split your word into multiple words, each using 3 items or less from the stack. This process is called refactoring
+- Ask yourself the use/non-use of locals makes your Word easier to understand. Always strive for clarity
+- Locals are usually not needed in Smojo unlike other programming languages
+
+## Quotations and Closures
+A few points
+- A quotation defines a word with no name
+- Produces an XT with no name
+- Nameless XTs produced from Quotations are called closures
+- Apart from the "namelessness", there is absolutely no difference between closures and ordinary XTs
+
+![Quotations and Closures](https://imgur.com/FVivYS8.jpg)
+
+## Sequences
+
+```
+\ a list (possibly infinite) which is accessed sequentially with the words
+
+HEAD                 \ accesses the head/first item on the list
+TAIL                 \ accesses the remainder of the list without its head
+
+HEAD ( seq -- * )    \ puts the first item from the sequence on the stack
+TAIL ( seq -- seq )  \ puts the tail of the sequence (without the head) on stack
+
+.LIST ( seq --  )    \ display sequence
+NIL                  \ puts an empty list on the stack
+
+CONS ( seq * -- seq ) \ adds a head to a sequence and requires two arguments
+seq                   \ the first argument is the target sequence
+*                     \ the second argument is the new head to be added
+
+... ( a b -- seq )    \ build a sequence of numbers
+\ requires 2 arguments and the elements inside the sequence follow the arithmetic progression defined by them
+
+\ The following words can also help you with sequences
+NIL? ( seq -- f )     \ tests if the sequence is equal to the special empty list called NIL
+EMPTY? ( seq -- f )    \ tests if the sequence is empty (this is different from NIL?)
+SEQ?                   \ tests if the item on the top of the stack is a sequence
+```
+
+### Truncating a Sequence
+
+```
+TAKE ( seq n -- seq ) \ takes only the first N elements from a sequence
+TAKE-WHILE            \ uses an XT to determine if it should accept further elements from the input list
+```
